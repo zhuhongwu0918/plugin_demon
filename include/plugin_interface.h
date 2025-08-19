@@ -2,15 +2,17 @@
 #pragma once
 #include <string>
 
-// 定义插件操作接口
-typedef int (*OperationFunc)(int, int);
+// 插件接口抽象基类
+class PluginInterface {
+public:
+    virtual ~PluginInterface() = default;
 
-// 插件信息结构
-struct PluginInfo {
-    const char* name;
-    OperationFunc operation;
+    // 获取插件信息
+    virtual const char* get_name() const = 0;
+
+    // 执行插件操作
+    virtual int operate(int a, int b) const = 0;
 };
 
-
-// 插件必须实现的函数 - 用于获取插件信息 返回插件类或函数的指针
-extern "C" PluginInfo get_plugin_info();
+// 插件必须实现的函数 - 返回插件实例  声明PluginInterface类型的父类接口函数，子类同时实现该同名函数，调用时直接调用子类的该函数
+extern "C" PluginInterface* create_plugin();

@@ -1,11 +1,18 @@
 #include "plugin_interface.h"
 
-// 插件实现的具体操作
-int multiply(int a, int b) {
-    return a * b;
-}
+class MultiplyPlugin : public PluginInterface
+{
+public:
+    const char* get_name() const override {
+        return "Multiply_Plugin";
+    }
+    int operate(int a, int b) const override  {
+        return a * b;
+    }
+};
+
 
 // 必须实现的函数 - 返回插件信息
-extern "C" PluginInfo get_plugin_info() {
-    return {"Multiplication Plugin", &multiply};
+extern "C" PluginInterface*  create_plugin() {
+    return new MultiplyPlugin();
 }
