@@ -1,0 +1,5 @@
+add_library(multiply_plugin SHARED multiply_plugin.cpp)
+
+#CMAKE_SOURCE_DIR指的是根目录的CMakeLists
+target_include_directories(multiply_plugin PRIVATE ${CMAKE_SOURCE_DIR}/include)
+set_target_properties(multiply_plugin PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/plugins/multiply_plugin)
