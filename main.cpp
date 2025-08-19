@@ -53,6 +53,7 @@ int main() {
         // 调用插件功能
         std::cout << "插件名称: " << plugin->get_name() << std::endl;
         std::cout << "1 + 2 = "  << plugin->operate(1,2) << std::endl;
+        plugin->log("hello");
         delete plugin;
         dlclose(handle);
         #endif

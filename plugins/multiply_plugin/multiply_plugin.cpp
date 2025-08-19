@@ -9,6 +9,7 @@ public:
     int operate(int a, int b) const override  {
         return a * b;
     }
+
 };
 
 

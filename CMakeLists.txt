@@ -16,6 +16,6 @@ add_subdirectory(plugins/multiply_plugin)
 
 
 
-# 创建目录,用于输出插件
+# 新建目录,用于输出插件
 # file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/plugins/add_plugin)
 # file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/plugins/multiply_plugin)
