@@ -43,8 +43,5 @@ std::string plugin_path = "./test_plugin_action.so";
   auto tree = factory.createTreeFromText(xml_text);
   tree.tickWhileRunning();
 
-
-
-
   return 0;
 }

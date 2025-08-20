@@ -50,10 +50,14 @@ target_link_libraries(test_plugin_action ${behaviortree_cpp_LIBRARIES})
 # 将主函数编译成可执行文件
 add_executable(test_plugin_executor  plugin_example/plugin_executor.cpp )
 
+add_executable(test_plugin_executor_raw  plugin_example/plugin_executor_raw.cpp )
+
 # 包含头文件目录
-target_include_directories(test_plugin_executor PRIVATE
-  ${behaviortree_cpp_INCLUDE_DIRS}
-)
+# target_include_directories(test_plugin_executor PRIVATE
+#   ${behaviortree_cpp_INCLUDE_DIRS}
+# )
 target_link_libraries(test_plugin_executor ${behaviortree_cpp_LIBRARIES})
 # target_link_libraries(test_plugin_executor ${BTCPP_LIBRARY})
 # target_link_libraries(test_plugin_executor behaviortree_cpp::behaviortree_cpp)
+
+target_link_libraries(test_plugin_executor_raw ${behaviortree_cpp_LIBRARIES})
